@@ -85,4 +85,13 @@ Et voilà! http://ec2-18-156-193-207.eu-central-1.compute.amazonaws.com:5555/
 
 ## Set up cron job
 
-We want Buildkite results to be migrated repeteadly. For that we will set up a cron job.
+We want Buildkite results to be migrated repeatedly. For that we will set up a cron job.
+- Edit `crontab`
+```
+crontab -e
+```
+
+- Add job
+```
+*/10 * * * * cd ~/apps/benchmark_app && ~/.rbenv/versions/2.7.1/bin/rake bk:latest
+```
