@@ -23,6 +23,14 @@ postgres@ip-xxx-xx-xx-xxx:~$ exit
 
 $ sudo adduser benchmark
 ```
+- Set DB user password
+```
+$ sudo -i -u postgres
+postgres=# ALTER USER benchmark PASSWORD 'yourverysecurepassword';
+ALTER ROLE
+postgres=# \q
+
+```
 - Create database
 > :information_source: User `benchmark` will automatically connect to the database named `benchmark`.
 ```
@@ -51,3 +59,30 @@ bundle install
 ```
 rake db:migrate
 ```
+
+- Get latest Buildkite results
+```
+rake bk:latest
+```
+
+- Start benchmark app
+Starting as a `screen` session
+```
+$ screen -dmS benchmark_app ./start
+$ screen -ls
+There is a screen on:
+	49267.benchmark_app	(02/09/23 15:48:34)	(Detached)
+```
+To attach to the session:
+```
+$ screen -r benchmark_app
+```
+To detach: `Ctrl + a` and then `d`.
+
+> :warning: The application by default will start on port `5555`. Therefore it is required to open this port on the server and then one can access the service as `http://<host>:5555`. Alternatively it can be probably configured with some webserver as `nginx`.
+
+Et voilà! http://ec2-18-156-193-207.eu-central-1.compute.amazonaws.com:5555/
+
+## Set up cron job
+
+We want Buildkite results to be migrated repeteadly. For that we will set up a cron job.
