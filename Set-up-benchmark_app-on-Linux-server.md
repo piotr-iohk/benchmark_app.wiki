@@ -26,6 +26,7 @@ $ sudo adduser benchmark
 - Set DB user password
 ```
 $ sudo -i -u postgres
+$ psql
 postgres=# ALTER USER benchmark PASSWORD 'yourverysecurepassword';
 ALTER ROLE
 postgres=# \q
@@ -46,16 +47,22 @@ export APP_ENV=production
 export BENCH_DB_PATH=postgres://benchmark:yourverysecurepassword@localhost/benchmark
 ```
 
-## Checkout and start the app
-- Checkout and configure dependecies
+## Start `benchmark_app`
+
+- Checkout
 ```
 mkdir apps
 cd apps
 git clone https://github.com/piotr-iohk/benchmark_app.git
+```
+- Configure ruby version and dependencies
+```
+cd benchmark_app
 rbenv local 2.7.1
 bundle install
 ```
-- Migrate db
+
+- Migrate database (a.k.a. create tables)
 ```
 rake db:migrate
 ```
@@ -65,23 +72,24 @@ rake db:migrate
 rake bk:latest
 ```
 
-- Start benchmark app
-Starting as a `screen` session
+- Start benchmark app in a `screen` session
+
 ```
 $ screen -dmS benchmark_app ./start
 $ screen -ls
 There is a screen on:
 	49267.benchmark_app	(02/09/23 15:48:34)	(Detached)
 ```
-To attach to the session:
-```
-$ screen -r benchmark_app
-```
-To detach: `Ctrl + a` and then `d`.
+> :information_source: To attach to the session:
+> ```
+> $ screen -r benchmark_app
+> ```
+> To detach: `Ctrl + a` and then `d`.
 
-> :warning: The application by default will start on port `5555`. Therefore it is required to open this port on the server and then one can access the service as `http://<host>:5555`. Alternatively it can be probably configured with some webserver as `nginx`.
+> :warning: **Note!** The application by default will start on port `5555`. Therefore it is required to open this port on the server such that one can access it as `http://<host>:5555`. Alternatively it can be probably configured with some webserver as `nginx`.
 
-Et voilà! http://ec2-18-156-193-207.eu-central-1.compute.amazonaws.com:5555/
+Et voilà! 
+http://ec2-18-156-193-207.eu-central-1.compute.amazonaws.com:5555/
 
 ## Set up cron job
 
