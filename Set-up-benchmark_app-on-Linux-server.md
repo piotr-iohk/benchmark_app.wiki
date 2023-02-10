@@ -101,5 +101,10 @@ crontab -e
 
 - Add job
 ```
+SHELL=/bin/bash
+BASH_ENV=~/.bashrc
+BENCH_DB_PATH=postgres://benchmark:yourverysecurepassword@localhost/benchmark 
+BUILDKITE_API_TOKEN=<get it from buildkite>
+
 */10 * * * * cd ~/apps/benchmark_app && ~/.rbenv/versions/2.7.1/bin/rake bk:latest
 ```
